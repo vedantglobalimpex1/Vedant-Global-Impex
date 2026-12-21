@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Consignment | Vedant Global Impex</title>
+    <meta name="description" content="Track your consignment with Vedant Global Impex.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="Favicon.png">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+        body { line-height: 1.6; color: #243238; background: #F4F7FA; }
+        .container { width: 90%; max-width: 1100px; margin: auto; }
+        .top-header { background: #0B2C3D; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-wrap img { height: 52px; width: auto; display: block; }
+        .logo-wrap span { color: #fff; font-size: 22px; font-family: 'Times New Roman', Times, serif; font-weight: bold; white-space: nowrap; }
+        nav a { color: #fff; text-decoration: none; margin-left: 22px; font-size: 15px; transition: color .3s ease; }
+        nav a:hover { color: #1AA6A6; }
+        .nav-btn { background: #1AA6A6; padding: 8px 14px; border-radius: 4px; }
+        .hero { background: linear-gradient(rgba(11,44,61,0.75), rgba(11,44,61,0.75)), url('hero.jpg') center / cover no-repeat; color: #fff; padding: 120px 0; text-align: center; }
+        section { padding: 70px 0; background: #fff; }
+        h2 { text-align: center; margin-bottom: 40px; color: #0B2C3D; font-size: 30px; }
+        h2::after { content: ""; width: 60px; height: 4px; background: #1AA6A6; display: block; margin: 10px auto 0; border-radius: 2px; }
+        h3 { color: #0B2C3D; margin-bottom: 10px; }
+        .hero h2 { font-size: 40px; margin-bottom: 15px; color: #fff; }
+        .hero p { font-size: 16px; margin-bottom: 30px; color: #EAF4F4; }
+        .btn { display: inline-block; background: #1AA6A6; color: #fff; padding: 12px 22px; border-radius: 4px; transition: all .3s ease; }
+        .btn:hover { background: #148C8C; }
+        footer { background: #0B2C3D; color: #fff; text-align: center; padding: 18px 0; font-size: 14px; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; font-size: 24px; padding: 15px; border-radius: 50%; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        @media (max-width: 768px) {
+            .nav { flex-direction: column; gap: 15px; }
+            .nav nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+            nav a { margin: 0 8px; font-size: 14px; }
+            .logo-wrap span { font-size: 20px; }
+            .hero h2 { font-size: 30px; }
+        }
+        .track-box { max-width: 640px; margin: 0 auto; text-align: center; }
+        .track-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .track-row input { flex: 1 1 220px; padding: 14px; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+        .track-row button { border: 0; cursor: pointer; font: inherit; }
+        #result { margin-top: 30px; text-align: left; }
+        .steps { list-style: none; padding: 0; }
+        .steps li { padding: 10px 0; opacity: .45; }
+        .steps li.done { opacity: 1; font-weight: 600; }
+        .steps i { width: 28px; }
+    </style>
+</head>
+<body>
+
+<header class="top-header">
+    <div class="container nav">
+        <a href="index.html" class="logo logo-wrap">
+            <img src="logo.jpg" alt="Vedant Global Impex Logo">
+            <span>Vedant Global Impex</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="track.html" aria-current="page">Track Consignment</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html" class="nav-btn">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Track Your Consignment</h2>
+        <p>Enter your consignment number to see its latest status</p>
+    </div>
+</section>
+
+<section>
+    <div class="container track-box">
+        <form id="trackForm">
+            <label for="cn">Consignment number</label>
+            <div class="track-row">
+                <input id="cn" required autocomplete="off">
+                <button type="submit" class="btn">Track</button>
+            </div>
+        </form>
+        <div id="result" aria-live="polite"></div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Vedant Global Impex. All Rights Reserved.</p>
+</footer>
+
+<a href="https://wa.me/918779584200" class="whatsapp-float">💬</a>
+
+<script>
+// Paste your Google Sheet's published CSV link between the quotes
+const SHEET_CSV_URL = "";
+// Page that opens when Track is clicked
+const REDIRECT_URL = "maintenance.html";
+
+const STAGES = ["Booked", "Picked Up", "Customs Clearance", "In Transit", "Delivered"];
+const ICONS = ["fa-clipboard-check", "fa-box", "fa-file-contract", "fa-truck-fast", "fa-circle-check"];
+const result = document.getElementById("result");
+
+function parseCSV(text) {
+    return text.trim().split(/\r?\n/).slice(1).map(line =>
+        (line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(c =>
+            c.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"').trim()));
+}
+
+function show(message) {
+    result.textContent = message;
+}
+
+document.getElementById("trackForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const number = document.getElementById("cn").value.trim().toUpperCase();
+    if (!SHEET_CSV_URL) return void (window.location.href = REDIRECT_URL);
+    show("Checking...");
+    try {
+        const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error();
+        const row = parseCSV(await response.text()).find(r => (r[0] || "").toUpperCase() === number);
+        if (!row) return show("No consignment found with that number. Check it, or WhatsApp us on +91 87795 84200.");
+
+        const [, status = "", location = "", updated = ""] = row;
+        const current = STAGES.findIndex(s => s.toLowerCase() === status.toLowerCase());
+
+        show("");
+        const add = (tag, text) => {
+            const el = document.createElement(tag);
+            el.textContent = text;
+            result.appendChild(el);
+            return el;
+        };
+        add("h3", number + ": " + status);
+        add("p", [location, updated && "Updated " + updated].filter(Boolean).join(" | "));
+        const list = add("ul", "");
+        list.className = "steps";
+        STAGES.forEach((stage, i) => {
+            const li = document.createElement("li");
+            if (i <= current) li.className = "done";
+            li.innerHTML = '<i class="fa-solid ' + ICONS[i] + '"></i> ' + stage;
+            list.appendChild(li);
+        });
+    } catch {
+        show("Tracking is unavailable right now. Please try again or WhatsApp us.");
+    }
+});
+</script>
+
+</body>
+</html>
