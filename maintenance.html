@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,399 +5,148 @@
     <title>Under Maintenance | Vedant Global Impex</title>
     <meta name="description" content="Track your consignment with Vedant Global Impex.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" href="Favicon.png">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        body {
-            line-height: 1.6;
-            color: #243238;
-            background: #F4F7FA;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .top-header {
-            background: #0B2C3D;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-        }
-
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .logo-wrap img {
-            height: 52px;
-            width: auto;
-            display: block;
-        }
-
-        .logo-wrap span {
-            color: #fff;
-            font-size: 22px;
-            font-family: 'Times New Roman', Times, serif;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin-left: 22px;
-            font-size: 15px;
-            transition: color .3s ease;
-        }
-
-        nav a:hover {
-            color: #1AA6A6;
-        }
-
-        .nav-btn {
-            background: #1AA6A6;
-            padding: 8px 14px;
-            border-radius: 4px;
-        }
-
-        section {
-            padding: 70px 0;
-            background: radial-gradient(circle at 50% 0, #123f57, #050d14 70%);
-            color: #dff;
-        }
-
-        footer {
-            background: #0B2C3D;
-            color: #fff;
-            text-align: center;
-            padding: 18px 0;
-            font-size: 14px;
-        }
-
-        .road {
-            height: 250px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(transparent 65%, #07131c 65%);
-            border-bottom: 1px solid #29f0f0;
-            cursor: pointer;
-        }
-
-        .road::before {
-            content: "";
-            position: absolute;
-            bottom: 16px;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: repeating-linear-gradient(
-                90deg,
-                #29f0f0 0 60px,
-                transparent 60px 120px
-            );
-            box-shadow: 0 0 12px #29f0f0;
-            animation: lane 3.6s cubic-bezier(.15,.7,.3,1) both;
-        }
-
-        .road::after {
-            content: "Tap the truck to honk";
-            position: absolute;
-            top: 10px;
-            width: 100%;
-            text-align: center;
-            font-size: 13px;
-            color: #8fd;
-            letter-spacing: 1px;
-        }
-
-        .truck {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            width: min(460px, 96vw);
-            margin-left: calc(min(460px, 96vw) / -2);
-            animation: glide 3.6s cubic-bezier(.16,.84,.3,1) both;
-            filter: drop-shadow(0 0 10px rgba(41,240,240,.55));
-            overflow: visible;
-        }
-
-        .body {
-            animation: idle 1.4s 3.6s ease-in-out infinite alternate;
-        }
-
-        .wheel {
-            animation: spin 3.2s ease-out both;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .brake {
-            filter: drop-shadow(0 0 4px #f22);
-            animation: flare 4.4s both;
-        }
-
-        .trail {
-            animation: trail 4.4s both;
-        }
-
-        .turn {
-            opacity: .15;
-            animation: sweep .9s infinite;
-        }
-
-        .hood {
-            transform-origin: 324px 85px;
-            animation: hood .8s 3.7s cubic-bezier(.3,1.5,.5,1) forwards;
-        }
-
-        .steam {
-            fill: #dfe9ee;
-            opacity: 0;
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: steam 2.1s ease-out infinite;
-        }
-
-        .honk {
-            position: absolute;
-            top: 40px;
-            left: 50%;
-            margin-left: 110px;
-            font-weight: bold;
-            font-size: 22px;
-            color: #29f0f0;
-            text-shadow: 0 0 10px #29f0f0;
-            opacity: 0;
-            transition: opacity .3s;
-            z-index: 2;
-        }
-
-        .road.beep .honk {
-            opacity: 1;
-        }
-
-        .road.beep .light {
-            transform: scaleY(1.6);
-            transform-origin: 352px 105px;
-        }
-
-        .road.beep .glass {
-            fill: #ffe066;
-        }
-
-        .road.beep .brake {
-            fill: #ff2b3a;
-            filter: drop-shadow(0 0 12px #f00);
-        }
-
-        .popup {
-            max-width: 460px;
-            margin: 30px auto 0;
-            background: rgba(255,255,255,.07);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(41,240,240,.4);
-            border-radius: 20px;
-            padding: 28px;
-            text-align: center;
-            box-shadow: 0 0 40px rgba(41,240,240,.2);
-            animation: rise 1s 3.4s cubic-bezier(.16,1,.3,1) both;
-        }
-
-        .popup h3 {
-            color: #fff;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .popup p {
-            margin-bottom: 12px;
-        }
-
-        .popup a {
-            color: #7ff;
-        }
-
-        .popup a.btn,
-        .btn {
-            color: #04131b;
-            background: linear-gradient(90deg, #29f0f0, #6ab8ff);
-            border-radius: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border: 0;
-            cursor: pointer;
-            font-size: 15px;
-            text-decoration: none;
-            transition: all .3s ease;
-        }
-
-        .btn:hover {
-            background: linear-gradient(90deg, #6ab8ff, #29f0f0);
-            box-shadow: 0 0 20px #29f0f0;
-            transform: translateY(-2px);
-        }
-
-        .ask {
-            margin-top: 18px;
-            display: grid;
-            gap: 10px;
-        }
-
-        .ask select,
-        .ask input {
-            padding: 12px;
-            border: 1px solid #2a6b80;
-            border-radius: 12px;
-            width: 100%;
-            background: #0a1d2a;
-            color: #fff;
-        }
-
-        .controls {
-            text-align: center;
-            margin-top: 18px;
-        }
-
-        .controls button {
-            margin: 5px;
-        }
-
-        @keyframes glide {
-            0% { transform: translateX(-110vw); }
-            78% { transform: translateX(10px) rotate(-.6deg); }
-            90% { transform: translateX(-4px) rotate(.3deg); }
-            100% { transform: none; }
-        }
-
-        @keyframes spin {
-            to { transform: rotate(1440deg); }
-        }
-
-        @keyframes lane {
-            from { background-position: 720px 0; }
-        }
-
-        @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-                visibility: hidden;
-            }
-        }
-
-        @keyframes idle {
-            to { transform: translateY(.7px); }
-        }
-
-        @keyframes flare {
-            0%, 55% { fill: #a00; }
-            60%, 90% {
-                fill: #ff2b3a;
-                filter: drop-shadow(-6px 0 12px #f00);
-            }
-            100% { fill: #a00; }
-        }
-
-        @keyframes trail {
-            0%, 70% { opacity: 1; }
-            100% { opacity: .2; }
-        }
-
-        @keyframes sweep {
-            30%, 60% {
-                opacity: 1;
-                filter: drop-shadow(0 0 5px #fa0);
-            }
-        }
-
-        @keyframes hood {
-            to { transform: rotate(-55deg); }
-        }
-
-        @keyframes steam {
-            10% { opacity: .85; }
-            100% {
-                opacity: 0;
-                transform: translate(14px, -75px) scale(3);
-            }
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+        body { line-height: 1.6; color: #243238; background: #F4F7FA; }
+        .container { width: 90%; max-width: 1100px; margin: auto; }
+        .top-header { background: #0B2C3D; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-wrap img { height: 52px; width: auto; display: block; }
+        .logo-wrap span { color: #fff; font-size: 22px; font-family: 'Times New Roman', Times, serif; font-weight: bold; white-space: nowrap; }
+        nav a { color: #fff; text-decoration: none; margin-left: 22px; font-size: 15px; transition: color .3s ease; }
+        nav a:hover { color: #1AA6A6; }
+        .nav-btn { background: #1AA6A6; padding: 8px 14px; border-radius: 4px; }
+        .hero { background: linear-gradient(rgba(11,44,61,0.75), rgba(11,44,61,0.75)), url('hero.jpg') center / cover no-repeat; color: #fff; padding: 120px 0; text-align: center; }
+        section { padding: 70px 0; background: #fff; }
+        h2 { text-align: center; margin-bottom: 40px; color: #0B2C3D; font-size: 30px; }
+        h2::after { content: ""; width: 60px; height: 4px; background: #1AA6A6; display: block; margin: 10px auto 0; border-radius: 2px; }
+        h3 { color: #0B2C3D; margin-bottom: 10px; }
+        .hero h2 { font-size: 40px; margin-bottom: 15px; color: #fff; }
+        .hero p { font-size: 16px; margin-bottom: 30px; color: #EAF4F4; }
+        .btn { display: inline-block; background: #1AA6A6; color: #fff; padding: 12px 22px; border-radius: 4px; transition: all .3s ease; }
+        .btn:hover { background: #148C8C; }
+        footer { background: #0B2C3D; color: #fff; text-align: center; padding: 18px 0; font-size: 14px; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; font-size: 24px; padding: 15px; border-radius: 50%; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
         @media (max-width: 768px) {
-            .nav {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .nav nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 8px;
-            }
-
-            nav a {
-                margin: 0 8px;
-                font-size: 14px;
-            }
-
-            .logo-wrap span {
-                font-size: 20px;
-            }
+            .nav { flex-direction: column; gap: 15px; }
+            .nav nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+            nav a { margin: 0 8px; font-size: 14px; }
+            .logo-wrap span { font-size: 20px; }
+            .hero h2 { font-size: 30px; }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            .truck, .wheel, .body, .popup,
-            .road::before, .brake, .trail,
-            .turn, .hood, .steam {
-                animation: none;
-            }
-        }
+        .track-box { max-width: 640px; margin: 0 auto; text-align: center; }
+        .track-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .track-row input { flex: 1 1 220px; padding: 14px; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+        .track-row button { border: 0; cursor: pointer; font: inherit; }
+        #result { margin-top: 30px; text-align: left; }
+        .steps { list-style: none; padding: 0; }
+        .steps li { padding: 10px 0; opacity: .45; }
+        .steps li.done { opacity: 1; font-weight: 600; }
+        .steps i { width: 28px; }
+        .road { overflow: hidden; border-bottom: 8px solid #243238; height: 190px; position: relative; }
+        .truck { position: absolute; bottom: 0; left: 50%; width: 320px; margin-left: -160px; animation: drive 3.6s ease-out both; }
+        .wheel { animation: spin 3.2s ease-out both; transform-box: fill-box; transform-origin: center; }
+        @keyframes drive { 0% { transform: translateX(-110vw); } 70% { transform: translateX(18px); } 76% { transform: translateX(-12px) rotate(-2deg); } 83% { transform: translateX(8px) rotate(1.4deg); } 90% { transform: translateX(-4px) rotate(-.7deg); } 100% { transform: none; } }
+        @keyframes spin { to { transform: rotate(1440deg); } }
+        .popup { max-width: 460px; margin: 30px auto 0; background: #fff; border-top: 4px solid #1AA6A6; border-radius: 10px; padding: 28px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.15); animation: pop .4s 3.6s both; }
+        @keyframes pop { from { opacity: 0; transform: scale(.6); visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) { .truck, .wheel, .popup { animation: none; } }
+        .road { background: linear-gradient(#bfe3f5, #F4F7FA); cursor: pointer; }
+        .road::after { content: "Tap the truck to honk"; position: absolute; top: 10px; width: 100%; text-align: center; font-size: 13px; }
+        .honk { position: absolute; top: 40px; left: 50%; margin-left: 110px; font-weight: bold; font-size: 22px; opacity: 0; }
+        .road.beep .honk { opacity: 1; }
+        .road.beep svg path[fill="#EAF4F4"] { fill: #ffe066; }
+        .controls { text-align: center; margin-top: 18px; }
+        .controls button, .ask button { border: 0; cursor: pointer; font-size: 15px; }
+        .ask { margin-top: 18px; display: grid; gap: 10px; }
+        .ask select, .ask input { padding: 12px; border: 1px solid #ccc; border-radius: 4px; width: 100%; }
+        .road { height: 250px; border-bottom: 0; background: linear-gradient(#9fd3f0 0, #eef8fd 65%, #3a4348 65%, #262d31); }
+        .road::before { content: ""; position: absolute; bottom: 16px; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #fff 0 40px, transparent 40px 80px); }
+        .truck { width: 340px; margin-left: -170px; bottom: 30px; }
+        .body { animation: bounce .25s 10 alternate, idle .18s 3.6s infinite alternate; }
+        .smoke { fill: #777; opacity: 0; transform-box: fill-box; transform-origin: center; animation: puff 1.6s infinite; }
+        .dust { fill: #c9b79c; opacity: 0; animation: dust .9s 2.5s ease-out; }
+        .brake { animation: brake 1.6s 2.3s; }
+        .light { animation: blink .4s 3.6s 3; }
+        .road.beep .light { transform: scaleY(1.6); transform-origin: 316px 105px; }
+        .road.beep .glass { fill: #ffe066; }
+        @keyframes bounce { to { transform: translateY(2px); } }
+        @keyframes idle { to { transform: translateY(.7px); } }
+        @keyframes puff { 0% { opacity: .7; } 100% { opacity: 0; transform: translate(-35px, -30px) scale(2.5); } }
+        @keyframes dust { 20% { opacity: .8; } 100% { opacity: 0; transform: translate(-30px, -14px); } }
+        @keyframes brake { 0%, 100% { fill: #700; } 10%, 90% { fill: #ff2b1c; filter: drop-shadow(0 0 6px red); } }
+        @keyframes blink { 50% { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .body, .smoke, .dust, .brake, .light { animation: none; } }
+        section { background: radial-gradient(circle at 50% 0, #123f57, #050d14 70%); color: #dff; }
+        .road { background: linear-gradient(transparent 65%, #07131c 65%); border-bottom: 1px solid #29f0f0; }
+        .road::before { height: 3px; background: repeating-linear-gradient(90deg, #29f0f0 0 60px, transparent 60px 120px); box-shadow: 0 0 12px #29f0f0; animation: lane 3.6s cubic-bezier(.15,.7,.3,1) both; }
+        .road::after { color: #8fd; letter-spacing: 1px; }
+        .truck { animation: glide 3.6s cubic-bezier(.16,.84,.3,1) both; filter: drop-shadow(0 0 10px rgba(41,240,240,.55)); }
+        .body { animation: idle 1.4s 3.6s ease-in-out infinite alternate; }
+        .smoke { fill: #7ff; }
+        .honk { color: #29f0f0; text-shadow: 0 0 10px #29f0f0; transition: opacity .3s; }
+        .popup { background: rgba(255,255,255,.07); backdrop-filter: blur(14px); border: 1px solid rgba(41,240,240,.4); border-radius: 20px; box-shadow: 0 0 40px rgba(41,240,240,.2); animation: rise 1s 3.4s cubic-bezier(.16,1,.3,1) both; }
+        .popup h3 { color: #fff; font-size: 24px; }
+        .popup a { color: #7ff; }
+        .popup a.btn, .btn { color: #04131b; background: linear-gradient(90deg, #29f0f0, #6ab8ff); border-radius: 30px; }
+        .btn:hover { background: linear-gradient(90deg, #6ab8ff, #29f0f0); box-shadow: 0 0 20px #29f0f0; transform: translateY(-2px); }
+        .ask select, .ask input { background: #0a1d2a; color: #fff; border: 1px solid #2a6b80; border-radius: 12px; }
+        @keyframes glide { 0% { transform: translateX(-110vw); } 78% { transform: translateX(10px) rotate(-.6deg); } 90% { transform: translateX(-4px) rotate(.3deg); } 100% { transform: none; } }
+        @keyframes lane { from { background-position: 720px 0; } }
+        @keyframes rise { from { opacity: 0; transform: translateY(40px); visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) { .truck, .body, .popup, .road::before { animation: none; } }
+        .truck { width: 360px; margin-left: -180px; }
+        .road.beep .light { transform-origin: 336px 101px; }
+        .truck { overflow: visible; }
+        .brake { filter: drop-shadow(0 0 4px #f22); animation: flare 4.4s both; }
+        .trail { animation: trail 4.4s both; }
+        .turn { opacity: .15; animation: sweep .9s infinite; }
+        .road.beep .brake { fill: #ff2b3a; filter: drop-shadow(0 0 12px #f00); }
+        @keyframes flare { 0%, 55% { fill: #a00; } 60%, 90% { fill: #ff2b3a; filter: drop-shadow(-6px 0 12px #f00); } 100% { fill: #a00; } }
+        @keyframes trail { 0%, 70% { opacity: 1; } 100% { opacity: .2; } }
+        @keyframes sweep { 30%, 60% { opacity: 1; filter: drop-shadow(0 0 5px #fa0); } }
+        @media (prefers-reduced-motion: reduce) { .brake, .trail, .turn { animation: none; } }
+        .hood { transform-origin: 292px 89px; animation: hood .8s 3.7s cubic-bezier(.3,1.5,.5,1) forwards; }
+        .steam { fill: #dfe9ee; opacity: 0; transform-box: fill-box; transform-origin: center; animation: steam 2.1s ease-out infinite; }
+        @keyframes hood { to { transform: rotate(-55deg); } }
+        @keyframes steam { 10% { opacity: .85; } 100% { opacity: 0; transform: translate(14px, -75px) scale(3); } }
+        @media (prefers-reduced-motion: reduce) { .hood, .steam { animation: none; } }
+        .truck { width: min(460px, 96vw); left: 50%; margin-left: calc(min(460px, 96vw) / -2); }
+        .hood { transform-origin: 324px 85px; }
+        .road.beep .light { transform-origin: 352px 105px; }
+        .road { height: 380px; display: flex; justify-content: center; align-items: flex-end; perspective: 900px; }
+        .road .truck { position: relative; left: auto; bottom: 14px; margin: 0; width: min(330px, 80vw); aspect-ratio: 900 / 944; transform-origin: 50% 100%; perspective: 700px; filter: drop-shadow(0 0 18px rgba(41,240,240,.45)); animation: approach 4s cubic-bezier(.2,.7,.2,1) both; }
+        .truck-img { width: 100%; height: 100%; display: block; position: relative; }
+        .road .body, .road .smoke { animation: none; }
+        .lamp { position: absolute; width: 22%; height: 9%; border-radius: 50%; background: radial-gradient(#fff, rgba(255,246,170,.8) 35%, transparent 70%); mix-blend-mode: screen; opacity: 0; animation: lamp 4s both; }
+        .l1 { left: 7%; top: 74%; }
+        .l2 { right: 1%; top: 68%; }
+        .cavity { position: absolute; left: 29.7%; top: 39.8%; width: 51.9%; height: 27.7%; background: linear-gradient(#000, #1b232a); opacity: 0; animation: show .1s 3.85s forwards; }
+        .flap { position: absolute; left: 29.7%; top: 39.8%; width: 51.9%; height: 27.7%; background: url(truck-front.webp) no-repeat; background-size: 192.7% 361%; background-position: 61.7% 55%; transform-origin: 50% 0; animation: flap 1s 3.8s cubic-bezier(.3,1.4,.5,1) forwards; }
+        .steam { position: absolute; left: 50%; top: 40%; width: 13%; height: 13%; border-radius: 50%; background: radial-gradient(#fff, rgba(235,240,245,.7) 50%, transparent 72%); opacity: 0; animation: steam 2.3s ease-out infinite; }
+        .s1 { animation-delay: 4.1s; } .s2 { animation-delay: 4.5s; margin-left: 9%; } .s3 { animation-delay: 4.9s; margin-left: -9%; } .s4 { animation-delay: 5.3s; margin-left: 4%; } .s5 { animation-delay: 5.7s; margin-left: -5%; }
+        .road.beep .lamp { opacity: 1; animation: none; }
+        @keyframes approach { 0% { transform: scale(.1); opacity: 0; } 12% { opacity: 1; } 68% { transform: scale(1.05); } 76% { transform: scale(.975) translateY(4px); } 84% { transform: scale(1.02) translateY(-2px); } 92% { transform: scale(.995) translateY(1px); } 100% { transform: none; } }
+        @keyframes lamp { 0%, 52% { opacity: 0; } 60%, 100% { opacity: .85; } }
+        @keyframes show { to { opacity: 1; } }
+        @keyframes flap { to { transform: rotateX(78deg); } }
+        @keyframes steam { 10% { opacity: .9; } 100% { opacity: 0; transform: translateY(-190%) scale(3.2); } }
+        @media (prefers-reduced-motion: reduce) { .road .truck, .lamp, .flap, .steam, .cavity { animation: none; } .cavity { opacity: 1; } .flap { transform: rotateX(78deg); } }
+        @media (max-width: 768px) { .road::after { top: 4px; } }
     </style>
 </head>
-
 <body>
-
-<!-- YOUR CUSTOM TRUCK HORN AUDIO -->
-<audio id="truckMusic" preload="auto">
-    <source src="horn.mp3" type="audio/mpeg">
-    Your browser does not support audio playback.
-</audio>
 
 <header class="top-header">
     <div class="container nav">
-
         <a href="index.html" class="logo logo-wrap">
             <img src="logo.jpg" alt="Vedant Global Impex Logo">
             <span>Vedant Global Impex</span>
         </a>
-
         <nav>
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
@@ -407,261 +155,83 @@
             <a href="careers.html">Careers</a>
             <a href="contact.html" class="nav-btn">Contact</a>
         </nav>
-
     </div>
 </header>
 
 <section>
-
     <div class="road" id="road">
-
         <span class="honk" aria-hidden="true">BEEP BEEP!</span>
-
-        <svg class="truck" viewBox="0 0 360 155"
-             role="img"
-             aria-label="Vedant Global Impex container truck">
-
-            <defs>
-                <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#fff"/>
-                    <stop offset="1" stop-color="#b9cbd8"/>
-                </linearGradient>
-
-                <linearGradient id="red" x1="1" y1="0" x2="0" y2="0">
-                    <stop offset="0" stop-color="#ff1e2d"/>
-                    <stop offset="1" stop-color="#ff1e2d" stop-opacity="0"/>
-                </linearGradient>
-
-                <linearGradient id="beam">
-                    <stop offset="0" stop-color="#ffc" stop-opacity=".8"/>
-                    <stop offset="1" stop-color="#ffc" stop-opacity="0"/>
-                </linearGradient>
-            </defs>
-
-            <ellipse cx="175" cy="148" rx="175" ry="5"
-                     fill="#29f0f0" opacity=".25"/>
-
-            <g class="body">
-
-                <rect x="6" y="26" width="258" height="80"
-                      fill="#14908f" stroke="#7ff" stroke-width="1.5"/>
-
-                <path d="M16 30v72 M27 30v72 M38 30v72 M49 30v72 M60 30v72 M71 30v72 M82 30v72 M93 30v72 M104 30v72 M115 30v72 M126 30v72 M137 30v72 M148 30v72 M159 30v72 M170 30v72 M181 30v72 M192 30v72 M203 30v72 M214 30v72 M225 30v72 M236 30v72 M247 30v72 M258 30v72"
-                      stroke="#0d6b6c" stroke-width="3"/>
-
-                <rect x="58" y="50" width="154" height="30" rx="3"
-                      fill="#fff"/>
-
-                <text x="135" y="70" text-anchor="middle"
-                      font-size="13" font-weight="bold"
-                      fill="#0B2C3D">
-                    VEDANT GLOBAL IMPEX
-                </text>
-
-                <rect x="6" y="106" width="262" height="7"
-                      fill="#263945"/>
-
-                <path d="M160 113v24m-7 0h14"
-                      stroke="#8a9aa5" stroke-width="3"/>
-
-                <rect x="214" y="113" width="128" height="9"
-                      fill="#17272f"/>
-
-                <path d="M276 34q0-8 8-8h50q10 0 12 10l6 44v42h-76z"
-                      fill="url(#cab)" stroke="#6d8798"/>
-
-                <path class="glass" d="M310 40h26q6 0 7 6l5 34h-38z"
-                      fill="#1d4f6e"/>
-
-                <path d="M284 40h19v36h-19z" fill="#1d4f6e"/>
-
-                <path d="M307 34v86M298 84h6"
-                      stroke="#6d8798" stroke-width="1.5"/>
-
-                <path d="M278 93h28"
-                      stroke="#1AA6A6" stroke-width="5"/>
-
-                <rect x="318" y="112" width="36" height="11"
-                      rx="3" fill="#263945"/>
-
-                <rect x="343" y="101" width="9" height="7"
-                      rx="2" fill="#ffe066"/>
-
-                <path class="light" d="M352 101l8-4v18l-8-7z"
-                      fill="url(#beam)"/>
-
-                <path d="M326 86h25v13h-25z" fill="#06131f"/>
-
-                <circle class="steam" cx="328" cy="88" r="7"
-                        style="animation-delay:3.9s"/>
-                <circle class="steam" cx="334" cy="88" r="7"
-                        style="animation-delay:4.25s"/>
-                <circle class="steam" cx="322" cy="88" r="7"
-                        style="animation-delay:4.6s"/>
-
-                <path class="hood" d="M324 85h28l1 14h-29z"
-                      fill="url(#cab)" stroke="#6d8798"/>
-
-                <path class="trail" d="M6 99L-60 95v14L6 105z"
-                      fill="url(#red)"/>
-
-                <rect class="brake" x="3" y="90" width="6" height="18"
-                      rx="2" fill="#a00"/>
-
-                <rect class="turn" x="12" y="108" width="6" height="4"
-                      fill="#fa0"/>
-                <rect class="turn" x="21" y="108" width="6" height="4"
-                      fill="#fa0" style="animation-delay:.15s"/>
-                <rect class="turn" x="30" y="108" width="6" height="4"
-                      fill="#fa0" style="animation-delay:.3s"/>
-
-            </g>
-
-            <!-- Trailer wheels -->
-            <g class="wheel">
-                <circle cx="32" cy="128" r="18" fill="#0a0f14"/>
-                <circle cx="32" cy="128" r="11" fill="#cfd8de"/>
-                <circle cx="32" cy="128" r="4" fill="#556"/>
-            </g>
-
-            <g class="wheel">
-                <circle cx="72" cy="128" r="18" fill="#0a0f14"/>
-                <circle cx="72" cy="128" r="11" fill="#cfd8de"/>
-                <circle cx="72" cy="128" r="4" fill="#556"/>
-            </g>
-
-            <g class="wheel">
-                <circle cx="112" cy="128" r="18" fill="#0a0f14"/>
-                <circle cx="112" cy="128" r="11" fill="#cfd8de"/>
-                <circle cx="112" cy="128" r="4" fill="#556"/>
-            </g>
-
-            <g class="wheel">
-                <circle cx="242" cy="128" r="18" fill="#0a0f14"/>
-                <circle cx="242" cy="128" r="11" fill="#cfd8de"/>
-                <circle cx="242" cy="128" r="4" fill="#556"/>
-            </g>
-
-            <g class="wheel">
-                <circle cx="324" cy="128" r="18" fill="#0a0f14"/>
-                <circle cx="324" cy="128" r="11" fill="#cfd8de"/>
-                <circle cx="324" cy="128" r="4" fill="#556"/>
-            </g>
-
-        </svg>
+        <div class="truck" id="truck">
+            <img src="truck-front.webp" alt="Our truck arriving" class="truck-img">
+            <span class="lamp l1"></span><span class="lamp l2"></span>
+            <div class="cavity"></div>
+            <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span><span class="steam s4"></span><span class="steam s5"></span>
+            <div class="flap"></div>
+        </div>
     </div>
-
     <div class="container">
-
         <div class="popup">
-
             <h3>Website under maintenance</h3>
-
-            <p>
-                Online tracking is being worked on.
-                Please contact us:
-            </p>
-
+            <p>Online tracking is being worked on. Please contact us:</p>
             <form class="ask" id="ask">
-
                 <select id="topic" aria-label="What do you need?">
                     <option>Track my consignment</option>
                     <option>Request a quote</option>
                     <option>Other enquiry</option>
                 </select>
-
-                <input
-                    id="detail"
-                    aria-label="Consignment number or message"
-                    placeholder="Consignment number or message"
-                >
-
-                <button type="submit" class="btn">
-                    Send on WhatsApp
-                </button>
-
+                <input id="detail" aria-label="Consignment number or message" placeholder="Consignment number or message">
+                <button type="submit" class="btn">Send on WhatsApp</button>
             </form>
-
-           
+          
         </div>
-
         <div class="controls">
-
-            <button type="button" class="btn" id="horn">
-                <i class="fas fa-volume-up"></i> Honk the horn
-            </button>
-
-            <button type="button" class="btn" id="replay">
-                <i class="fas fa-truck"></i> Bring the truck again
-            </button>
-
+            <button type="button" class="btn" id="horn">Honk the horn</button>
+            <button type="button" class="btn" id="replay">Bring the truck again</button>
         </div>
-
     </div>
-
 </section>
 
 <footer>
     <p>© 2026 Vedant Global Impex. All Rights Reserved.</p>
 </footer>
 
+<audio id="hornSound" src="horn.mp3" preload="auto"></audio>
 <script>
-
-    // CUSTOM AUDIO FILE
-    const road = document.getElementById("road");
-    const truckMusic = document.getElementById("truckMusic");
-
-    // Play your own horn.mp3
-    function honk() {
-
-        // Visual glowing effects
-        road.classList.add("beep");
-
-        setTimeout(() => {
-            road.classList.remove("beep");
-        }, 700);
-
-        // Restart music on every click
-        truckMusic.pause();
-        truckMusic.currentTime = 0;
-
-        truckMusic.play().catch(error => {
-            console.log("Audio playback error:", error);
-        });
-    }
-
-    // Click truck or road
-    road.addEventListener("click", honk);
-
-    // Click horn button
-    document.getElementById("horn").addEventListener("click", honk);
-
-    // Replay truck animation
-    document.getElementById("replay").addEventListener("click", () => {
-
-        document.getAnimations().forEach(animation => {
-            animation.cancel();
-            animation.play();
-        });
-
+const road = document.getElementById("road");
+const horn = document.getElementById("hornSound");
+function flash() {
+    road.classList.add("beep");
+    setTimeout(() => road.classList.remove("beep"), 900);
+}
+function honk() {
+    flash();
+    horn.currentTime = 0;
+    horn.play().catch(() => {});
+}
+// First horn plays by itself when the truck stops.
+// If the browser blocks sound, it plays on the visitor's first tap, click or key press.
+function autoHonk() {
+    horn.currentTime = 0;
+    horn.play().then(flash).catch(() => {
+        const once = () => {
+            ["pointerdown", "keydown", "touchstart"].forEach(t => window.removeEventListener(t, once));
+            honk();
+        };
+        ["pointerdown", "keydown", "touchstart"].forEach(t => window.addEventListener(t, once));
     });
-
-    // WhatsApp enquiry form
-    document.getElementById("ask").addEventListener("submit", e => {
-
-        e.preventDefault();
-
-        const message =
-            document.getElementById("topic").value +
-            ": " +
-            document.getElementById("detail").value;
-
-        window.location.href =
-            "https://wa.me/918779584200?text=" +
-            encodeURIComponent(message);
-
-    });
-
+}
+setTimeout(autoHonk, 2800);
+road.addEventListener("click", honk);
+document.getElementById("horn").addEventListener("click", honk);
+document.getElementById("replay").addEventListener("click", () => {
+    document.getAnimations().forEach(a => { a.cancel(); a.play(); });
+    setTimeout(honk, 2800);
+});
+document.getElementById("ask").addEventListener("submit", e => {
+    e.preventDefault();
+    const text = document.getElementById("topic").value + ": " + document.getElementById("detail").value;
+    window.location.href = "https://wa.me/918779584200?text=" + encodeURIComponent(text);
+});
 </script>
 
 </body>
