@@ -118,25 +118,6 @@
         .truck { width: min(460px, 96vw); left: 50%; margin-left: calc(min(460px, 96vw) / -2); }
         .hood { transform-origin: 324px 85px; }
         .road.beep .light { transform-origin: 352px 105px; }
-        .road { height: 380px; display: flex; justify-content: center; align-items: flex-end; perspective: 900px; }
-        .road .truck { position: relative; left: auto; bottom: 14px; margin: 0; width: min(330px, 80vw); aspect-ratio: 900 / 944; transform-origin: 50% 100%; perspective: 700px; filter: drop-shadow(0 0 18px rgba(41,240,240,.45)); animation: approach 4s cubic-bezier(.2,.7,.2,1) both; }
-        .truck-img { width: 100%; height: 100%; display: block; position: relative; }
-        .road .body, .road .smoke { animation: none; }
-        .lamp { position: absolute; width: 22%; height: 9%; border-radius: 50%; background: radial-gradient(#fff, rgba(255,246,170,.8) 35%, transparent 70%); mix-blend-mode: screen; opacity: 0; animation: lamp 4s both; }
-        .l1 { left: 7%; top: 74%; }
-        .l2 { right: 1%; top: 68%; }
-        .cavity { position: absolute; left: 29.7%; top: 39.8%; width: 51.9%; height: 27.7%; background: linear-gradient(#000, #1b232a); opacity: 0; animation: show .1s 3.85s forwards; }
-        .flap { position: absolute; left: 29.7%; top: 39.8%; width: 51.9%; height: 27.7%; background: url(truck-front.webp) no-repeat; background-size: 192.7% 361%; background-position: 61.7% 55%; transform-origin: 50% 0; animation: flap 1s 3.8s cubic-bezier(.3,1.4,.5,1) forwards; }
-        .steam { position: absolute; left: 50%; top: 40%; width: 13%; height: 13%; border-radius: 50%; background: radial-gradient(#fff, rgba(235,240,245,.7) 50%, transparent 72%); opacity: 0; animation: steam 2.3s ease-out infinite; }
-        .s1 { animation-delay: 4.1s; } .s2 { animation-delay: 4.5s; margin-left: 9%; } .s3 { animation-delay: 4.9s; margin-left: -9%; } .s4 { animation-delay: 5.3s; margin-left: 4%; } .s5 { animation-delay: 5.7s; margin-left: -5%; }
-        .road.beep .lamp { opacity: 1; animation: none; }
-        @keyframes approach { 0% { transform: scale(.1); opacity: 0; } 12% { opacity: 1; } 68% { transform: scale(1.05); } 76% { transform: scale(.975) translateY(4px); } 84% { transform: scale(1.02) translateY(-2px); } 92% { transform: scale(.995) translateY(1px); } 100% { transform: none; } }
-        @keyframes lamp { 0%, 52% { opacity: 0; } 60%, 100% { opacity: .85; } }
-        @keyframes show { to { opacity: 1; } }
-        @keyframes flap { to { transform: rotateX(78deg); } }
-        @keyframes steam { 10% { opacity: .9; } 100% { opacity: 0; transform: translateY(-190%) scale(3.2); } }
-        @media (prefers-reduced-motion: reduce) { .road .truck, .lamp, .flap, .steam, .cavity { animation: none; } .cavity { opacity: 1; } .flap { transform: rotateX(78deg); } }
-        @media (max-width: 768px) { .road::after { top: 4px; } }
     </style>
 </head>
 <body>
@@ -161,13 +142,46 @@
 <section>
     <div class="road" id="road">
         <span class="honk" aria-hidden="true">BEEP BEEP!</span>
-        <div class="truck" id="truck">
-            <img src="truck-front.webp" alt="Our truck arriving" class="truck-img">
-            <span class="lamp l1"></span><span class="lamp l2"></span>
-            <div class="cavity"></div>
-            <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span><span class="steam s4"></span><span class="steam s5"></span>
-            <div class="flap"></div>
-        </div>
+        <svg class="truck" viewBox="0 0 360 155" role="img" aria-label="Truck with a 40 foot container on a triple axle trailer">
+            <defs>
+                <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c3d0da"/></linearGradient>
+                <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6d94"/><stop offset="1" stop-color="#071a27"/></linearGradient>
+                <linearGradient id="red" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff1e2d"/><stop offset="1" stop-color="#ff1e2d" stop-opacity="0"/></linearGradient>
+                <linearGradient id="beam"><stop offset="0" stop-color="#ffc" stop-opacity=".85"/><stop offset="1" stop-color="#ffc" stop-opacity="0"/></linearGradient>
+            </defs>
+            <ellipse cx="175" cy="148" rx="175" ry="5" fill="#29f0f0" opacity=".25"/>
+            <g class="body">
+                <rect x="6" y="26" width="258" height="80" fill="#14908f" stroke="#7ff" stroke-width="1.5"/>
+                <path d="M16 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M27 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M38 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M49 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M60 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M71 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M82 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M93 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M104 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M115 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M126 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M137 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M148 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M159 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M170 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M181 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M192 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M203 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M214 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M225 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M236 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M247 30v72" stroke="#0d6b6c" stroke-width="3"/><path d="M258 30v72" stroke="#0d6b6c" stroke-width="3"/>
+                <rect x="58" y="50" width="154" height="30" rx="3" fill="#fff"/>
+                <text x="135" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2C3D">VEDANT GLOBAL IMPEX</text>
+                <rect x="6" y="106" width="262" height="7" fill="#263945"/>
+                <path d="M160 113v22m-7 0h14" stroke="#8a9aa5" stroke-width="3"/>
+                <rect x="206" y="113" width="136" height="9" fill="#17272f"/>
+                <path d="M276 34q0-8 8-8h50q10 0 12 10l6 44v42h-76z" fill="url(#cab)" stroke="#8aa0af"/>
+                <path d="M276 30h74" stroke="#d62a7a" stroke-width="4"/>
+                <path class="glass" d="M310 40h26q6 0 7 6l5 34h-38z" fill="url(#glassg)"/>
+                <path d="M284 40h19v36h-19z" fill="url(#glassg)"/>
+                <path d="M307 34v86" stroke="#8aa0af" stroke-width="1.5"/>
+                <rect x="268" y="48" width="6" height="26" rx="2" fill="#111"/>
+                <path d="M278 90h26" stroke="#ff7a1a" stroke-width="5"/>
+                <path d="M278 99h26" stroke="#1d5fa8" stroke-width="3"/>
+                <rect x="314" y="112" width="42" height="12" rx="3" fill="#111"/>
+                <circle cx="326" cy="118" r="3" fill="#d9d9d9"/><circle cx="346" cy="118" r="3" fill="#d9d9d9"/>
+                <rect x="343" y="101" width="9" height="7" rx="2" fill="#fff6b0"/>
+                <path class="light" d="M352 101l8-4v18l-8-7z" fill="url(#beam)"/>
+                <path d="M326 86h25v13h-25z" fill="#06131f"/>
+                <circle class="steam" cx="338" cy="86" r="8" style="animation-delay:3.9s"/><circle class="steam" cx="344" cy="86" r="8" style="animation-delay:4.25s"/><circle class="steam" cx="332" cy="86" r="8" style="animation-delay:4.6s"/><circle class="steam" cx="342" cy="86" r="8" style="animation-delay:4.949999999999999s"/><circle class="steam" cx="335" cy="86" r="8" style="animation-delay:5.3s"/><circle class="steam" cx="345" cy="86" r="8" style="animation-delay:5.65s"/>
+                <path class="hood" d="M324 85h28l1 14h-29z" fill="url(#cab)" stroke="#8aa0af"/>
+                <circle cx="346" cy="94" r="2.3" fill="#ff8a00"/><circle cx="349" cy="97" r="2.3" fill="#ffd23f"/><circle cx="346" cy="100" r="2.3" fill="#ff8a00"/><circle cx="349" cy="103" r="2.3" fill="#ffd23f"/><circle cx="346" cy="106" r="2.3" fill="#ff8a00"/>
+                <path class="trail" d="M6 99L-60 95v14L6 105z" fill="url(#red)"/>
+                <rect class="brake" x="3" y="90" width="6" height="18" rx="2" fill="#a00"/>
+                <rect class="turn" x="12" y="108" width="6" height="4" fill="#fa0"/>
+                <rect class="turn" x="21" y="108" width="6" height="4" fill="#fa0" style="animation-delay:.15s"/>
+                <rect class="turn" x="30" y="108" width="6" height="4" fill="#fa0" style="animation-delay:.3s"/>
+            </g>
+            <g class="wheel"><circle cx="32" cy="128" r="18" fill="#0a0f14"/><circle cx="32" cy="128" r="11" fill="#e3e9ed"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(0 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(45 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(90 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(135 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(180 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(225 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(270 32 128)"/><path d="M32 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(315 32 128)"/><circle cx="32" cy="128" r="3.5" fill="#556"/></g><g class="wheel"><circle cx="72" cy="128" r="18" fill="#0a0f14"/><circle cx="72" cy="128" r="11" fill="#e3e9ed"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(0 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(45 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(90 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(135 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(180 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(225 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(270 72 128)"/><path d="M72 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(315 72 128)"/><circle cx="72" cy="128" r="3.5" fill="#556"/></g><g class="wheel"><circle cx="112" cy="128" r="18" fill="#0a0f14"/><circle cx="112" cy="128" r="11" fill="#e3e9ed"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(0 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(45 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(90 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(135 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(180 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(225 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(270 112 128)"/><path d="M112 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(315 112 128)"/><circle cx="112" cy="128" r="3.5" fill="#556"/></g><g class="wheel"><circle cx="242" cy="128" r="18" fill="#0a0f14"/><circle cx="242" cy="128" r="11" fill="#e3e9ed"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(0 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(45 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(90 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(135 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(180 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(225 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(270 242 128)"/><path d="M242 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(315 242 128)"/><circle cx="242" cy="128" r="3.5" fill="#556"/></g><g class="wheel"><circle cx="324" cy="128" r="18" fill="#0a0f14"/><circle cx="324" cy="128" r="11" fill="#e3e9ed"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(0 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(45 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(90 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(135 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(180 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(225 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(270 324 128)"/><path d="M324 128v-9" stroke="#444" stroke-width="2" stroke-linecap="round" transform="rotate(315 324 128)"/><circle cx="324" cy="128" r="3.5" fill="#556"/></g>
+        </svg>
     </div>
     <div class="container">
         <div class="popup">
@@ -182,7 +196,7 @@
                 <input id="detail" aria-label="Consignment number or message" placeholder="Consignment number or message">
                 <button type="submit" class="btn">Send on WhatsApp</button>
             </form>
-          
+            <p><a href="contact.html">Or visit our Contact page</a></p>
         </div>
         <div class="controls">
             <button type="button" class="btn" id="horn">Honk the horn</button>
