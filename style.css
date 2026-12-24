@@ -85,30 +85,63 @@ nav a:hover {
 }
 
 /* ================= HERO ================= */
+/* ================= HERO ================= */
 .hero {
     background:
-        linear-gradient(
-            rgba(11,44,61,0.75),
-            rgba(11,44,61,0.75)
-        ),
+        linear-gradient(to bottom, rgba(15,18,22,0.35), rgba(15,18,22,0.7)),
         url('hero.jpg') center / cover no-repeat;
     color: #ffffff;
-    padding: 120px 0;
+    padding: 150px 0;
     text-align: center;
 }
 
 .hero h2 {
-    font-size: 40px;
-    margin-bottom: 15px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+    margin-bottom: 20px;
     color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.hero h2::after {
+    width: 80px;
+    height: 2px;
+    margin-top: 20px;
+    background: #C9A86A;
 }
 
 .hero p {
-    font-size: 16px;
-    margin-bottom: 30px;
-    color: #EAF4F4;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #F1ECE1;
+    margin-bottom: 36px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
 
+.hero .btn {
+    background: #C9A86A;
+    color: #1F2933;
+    border: 1px solid #C9A86A;
+    border-radius: 2px;
+    padding: 13px 30px;
+    letter-spacing: 1px;
+}
+
+.hero .btn-outline {
+    background: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.hero .btn:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #1F2933;
+}
 /* ================= BUTTONS ================= */
 .btn {
     display: inline-block;
