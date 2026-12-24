@@ -637,3 +637,13 @@ section:not(.hero):not(.gray-section):not(.about-page):not(.contact-page) {
 .contact-wrapper {
     background: #F8F6F1;
 }
+/* ================= FOOTER AT BOTTOM ================= */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+footer {
+    margin-top: auto;
+}
