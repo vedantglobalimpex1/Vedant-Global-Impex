@@ -619,5 +619,21 @@ footer {
     .about-intro h3 {
         font-size: 24px;
     }
-    }
+}
+/* ================= SOFTER BACKGROUND ================= */
+body,
+.gray-section,
+.about-page,
+.contact-page {
+    background: #E9E5DD;
+}
+
+section:not(.hero):not(.gray-section):not(.about-page):not(.contact-page) {
+    background: #EFECE5;
+}
+
+.card,
+.about-clean,
+.contact-wrapper {
+    background: #F8F6F1;
 }
