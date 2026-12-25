@@ -4,69 +4,104 @@
     <meta charset="UTF-8">
     <title>About Us | Vedant Global Impex</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="VGI logo (1).png">
+    <link rel="icon" href="Favicon.png">
     <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100vh; background: #E9E5DD; }
+        footer { margin-top: auto; }
+        nav a.nav-btn:hover { background: #fff; color: #1F2933; }
+
+        section.about-hero {
+            background: linear-gradient(rgba(15,18,22,0.6), rgba(15,18,22,0.8)),
+                        url('hero.jpg') center / cover no-repeat;
+            padding: 100px 0;
+            text-align: center;
+            color: #F1ECE1;
+        }
+        .about-hero h2, .block h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
+        .about-hero h2 { color: #fff; font-size: clamp(32px, 5vw, 46px); margin-bottom: 18px; }
+        h2::after { background: #C9A86A; height: 2px; width: 80px; }
+
+        section.block { background: #EFECE5; }
+        section.alt { background: #E9E5DD; }
+
+        .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 50px; align-items: center; }
+        .story h2 { text-align: left; line-height: 1.3; }
+        .story h2::after { margin-left: 0; margin-top: 18px; }
+        .story p { margin-bottom: 16px; line-height: 1.8; }
+        .story img { width: 100%; height: 380px; object-fit: cover; border-radius: 4px; }
+
+        .strengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+        .strength { background: #F8F6F1; border-top: 2px solid #C9A86A; padding: 28px 24px; text-align: center; }
+
+        .cta { text-align: center; margin-top: 44px; }
+        .cta .btn { background: #1F2933; padding: 13px 30px; border-radius: 2px; }
+        .cta .btn:hover { background: #C9A86A; color: #1F2933; }
+    </style>
 </head>
 <body>
 
 <header class="top-header">
     <div class="container nav">
         <a href="index.html" class="logo logo-wrap">
-        <img src="VGI logo (1).png" alt="Vedant Global Impex Logo">
+            <img src="VGI logo (1).png" alt="Vedant Global Impex Logo">
             <span>Vedant Global Impex</span>
         </a>
-
         <nav>
             <a href="index.html">Home</a>
-            <a href="about.html" class="nav-btn">About</a>
+            <a href="about.html" aria-current="page">About</a>
             <a href="services.html">Services</a>
-            <a href="track.html">Track Consigment</a>
+            <a href="track.html">Track Consignment</a>
             <a href="careers.html">Careers</a>
-            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-btn">Contact</a>
         </nav>
     </div>
 </header>
 
-<section class="about-page">
+<section class="about-hero">
     <div class="container">
-
         <h2>About Us</h2>
+        <p>Export-Import, Transportation and Clearing &amp; Forwarding</p>
+    </div>
+</section>
 
-        <div class="about-clean">
-
-            <div class="about-intro">
-                <span class="small-title">Vedant Global Impex</span>
-
-                <h3>Reliable Export-Import, Transportation & C&F Support</h3>
-
-                <p>
-                    Vedant Global Impex is a professional company providing export-import,
-                    transportation, clearing and forwarding support to businesses across India.
-                    We focus on smooth cargo movement, proper coordination, safe handling and
-                    timely delivery.
-                </p>
-
-                <p>
-                    Operating under the experience of Megha Transport Service, our team understands
-                    the importance of dependable logistics, documentation support and client-focused
-                    service in today’s trade environment.
-                </p>
-            </div>
-
-            <div class="about-points">
-                <p><strong>01.</strong> Export-import coordination and logistics support</p>
-                <p><strong>02.</strong> Reefer and dry container transportation</p>
-                <p><strong>03.</strong> Clearing and forwarding assistance</p>
-                <p><strong>04.</strong> Professional communication and timely service</p>
-            </div>
-
+<section class="block">
+    <div class="container story">
+        <div>
+            <h2>Reliable support for your cargo</h2>
+            <p>
+                Vedant Global Impex is a professional company providing export-import,
+                transportation, clearing and forwarding support to businesses across India.
+                We focus on smooth cargo movement, proper coordination, safe handling and
+                timely delivery.
+            </p>
+            <p>
+                Operating under the experience of Megha Transport Service, our team understands
+                the importance of dependable logistics, documentation support and client-focused
+                service in today’s trade environment.
+            </p>
         </div>
+        <img src="about.jpg" alt="Cargo containers at a port" onerror="this.remove()">
+    </div>
+</section>
 
+<section class="block alt">
+    <div class="container">
+        <h2>What we offer</h2>
+        <div class="strengths">
+            <div class="strength"><h3>Trade coordination</h3><p>Export-import coordination and logistics support.</p></div>
+            <div class="strength"><h3>Container transport</h3><p>Reefer and dry container transportation.</p></div>
+            <div class="strength"><h3>Clearing &amp; forwarding</h3><p>Assistance with clearing and forwarding.</p></div>
+            <div class="strength"><h3>Timely service</h3><p>Professional communication and timely service.</p></div>
+        </div>
+        <div class="cta">
+            <a href="contact.html" class="btn">Request a Quote</a>
+        </div>
     </div>
 </section>
 
 <footer>
-    <p>© 2027 Vedant Global Impex. All Rights Reserved.</p>
+    <p>© 2026 Vedant Global Impex. All Rights Reserved.</p>
 </footer>
 
 <a href="https://wa.me/918779584200" class="whatsapp-float">💬</a>
